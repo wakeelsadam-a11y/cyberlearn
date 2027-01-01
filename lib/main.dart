@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'services/theme_service.dart';
 
-final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final isDark = await ThemeService.isDark();
