@@ -158,46 +158,71 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemBuilder: (context, index) {
                       final tool = filtered[index];
                       final isFav = _favorites.contains(tool.name);
-                      return ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.indigo,
-                          child: Text(
-                            tool.name[0],
-                            style: const TextStyle(color: Colors.white),
+                      return Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ToolDetailScreen(
+                                  tool: tool,
+                                  isFavorite: isFav,
+                                  onToggleFavorite: () =>
+                                      _toggleFavorite(tool.name),
+                                ),
+                              ),
+                            );
+                            _loadFavorites();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 12,
+                            ),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 29,
+                                  backgroundColor: Colors.indigo,
+                                  child: Text(
+                                    tool.name[0].toUpperCase(),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 18),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(tool.name, style: const TextStyle(
+                                        fontSize: 19,
+                                        fontWeight: FontWeight.bold,
+                                      )),
+                                      const SizedBox(height: 5),
+                                      Text(tool.arabicName, style: TextStyle(
+                                        fontSize: 15,
+                                        color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(.72),
+                                      )),
+                                    ],
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة',
+                                  icon: Icon(
+                                    isFav ? Icons.star : Icons.star_border,
+                                    color: isFav ? Colors.amber.shade700 : Colors.grey,
+                                  ),
+                                  onPressed: () => _toggleFavorite(tool.name),
+                                ),
+                                const Icon(Icons.chevron_right, size: 28),
+                              ],
+                            ),
                           ),
                         ),
-                        title: Text(
-                          tool.name,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(tool.arabicName),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              icon: Icon(
-                                isFav ? Icons.star : Icons.star_border,
-                                color: isFav ? Colors.amber.shade700 : null,
-                              ),
-                              onPressed: () => _toggleFavorite(tool.name),
-                            ),
-                            const Icon(Icons.arrow_forward_ios, size: 16),
-                          ],
-                        ),
-                        onTap: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ToolDetailScreen(
-                                tool: tool,
-                                isFavorite: isFav,
-                                onToggleFavorite: () =>
-                                    _toggleFavorite(tool.name),
-                              ),
-                            ),
-                          );
-                          _loadFavorites();
-                        },
                       );
                     },
                   ),
